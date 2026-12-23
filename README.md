@@ -163,6 +163,10 @@ References: [Windows appearance settings](https://learn.microsoft.com/en-us/wind
 3. Suggested description: “An open-source Windows customization studio with widgets, an island overlay, fonts, cursors, and reversible appearance controls.”
 4. GitHub Actions builds and tests on every push. Attach the portable ZIP to a GitHub Release for users who want the app.
 
+## Support
+
+WinDotra is free. If you like it, you can [buy us a coffee](https://ko-fi.com/realdoy).
+
 ## License
 
 [MIT](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md).
