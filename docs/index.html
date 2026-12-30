@@ -3,109 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WinDotra — Make Windows yours</title>
+<title>WinDotra: make Windows yours</title>
 <meta name="description" content="WinDotra: a Dynamic Island, a macOS-style menu bar and Dock, live wallpapers, widgets, and a community store of styles and widgets for Windows. Free and open source.">
+<link rel="canonical" href="https://seek.lu/windotra/">
+<meta property="og:title" content="WinDotra: make Windows yours">
+<meta property="og:description" content="A Dynamic Island, a menu bar, a Dock, widgets and wallpapers that move, on your Windows PC. Free and open source.">
+<meta property="og:url" content="https://seek.lu/windotra/">
+<meta property="og:image" content="https://seek.lu/windotra/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9c8f3">
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
- :root{--bg:#0b0b0f;--panel:#1c1c1e;--panel2:#2c2c2e;--ink:#f5f5f7;--soft:#a1a1a6;--line:#3a3a3c;--accent:#0a84ff}
- *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
- a{color:var(--accent);text-decoration:none}
- .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
- nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);background:rgba(11,11,15,.7);border-bottom:1px solid rgba(255,255,255,.06)}
- nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
- nav img{width:26px;height:26px;border-radius:7px}
- nav b{font-weight:600;margin-right:auto}
- nav a{color:var(--soft);font-size:14px}
- nav a:hover{color:var(--ink)}
- .hero{padding:90px 0 40px;text-align:center;background:radial-gradient(1000px 500px at 50% -10%,rgba(94,92,230,.35),transparent 70%),radial-gradient(800px 400px at 80% 10%,rgba(255,55,95,.18),transparent 70%)}
- .hero img.logo{width:92px;height:92px;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
- h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.03em;margin:22px 0 8px;font-weight:700}
- .lead{color:var(--soft);font-size:clamp(17px,2.4vw,21px);max-width:680px;margin:0 auto}
- .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 10px}
- .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px}
- .btn.primary{background:var(--accent);color:#fff}
- .btn.ghost{background:var(--panel2);color:var(--ink)}
- .shot{display:block;width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);margin-top:40px}
- section{padding:70px 0}
- h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em;margin:0 0 10px}
- .sub{color:var(--soft);max-width:640px;margin:0 0 30px}
- .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
- .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:22px;overflow:hidden}
- .card h3{margin:14px 0 4px;font-size:18px}
- .card p{margin:0;color:var(--soft);font-size:14.5px}
- .card img{width:100%;border-radius:12px;background:#000;display:block}
- .store{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
- .item{background:var(--panel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.06)}
- .item .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
- .item h4{margin:0;font-size:16px}
- .item p{margin:0;color:var(--soft);font-size:13.5px;flex:1}
- .item a{font-size:14px;font-weight:600}
- .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
- .tabs button{background:var(--panel2);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
- .tabs button.on{background:var(--ink);color:#000}
- pre{background:var(--panel);border-radius:14px;padding:18px;overflow-x:auto;font-size:13px;color:#d1d1d6;border:1px solid rgba(255,255,255,.06)}
- ol{color:var(--soft)} ol li{margin:6px 0}
- .pv{height:150px;border-radius:14px;margin:-4px 0 8px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#111}
- .wd{border-radius:22px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);overflow:hidden;max-height:136px}
- .wd .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
- .wd .bar{height:6px;border-radius:3px;background:rgba(127,127,127,.3);margin:5px 0;overflow:hidden}
- .wd .bar i{display:block;height:100%}
- .more{display:block;margin:18px auto 0;background:var(--panel2);color:var(--ink);border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
- .pv img{max-width:100%;max-height:100%;object-fit:contain}
- .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;z-index:20;overflow:auto;padding:40px 16px}
- .modal.on{display:flex}
- .sheet{background:var(--panel);border-radius:22px;max-width:980px;width:100%;padding:28px;border:1px solid var(--line);position:relative}
- .sheet .close{position:absolute;top:16px;right:16px;background:var(--panel2);border:0;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
- .shots{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
- .shots>div{background:#111;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:auto}
- .shots img{max-width:100%;height:auto;display:block}
- footer{color:var(--soft);font-size:13px;padding:40px 0 60px;border-top:1px solid var(--line)}
- @media (max-width:600px){nav a.hide{display:none}.hero{padding-top:60px}}
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+html { --frame: #b9c8f3; --soft: #4c5272; }
+/* The look all Seek pages share: full coloured pages, large type, and a frame that takes the colour of the page you're on. */
+* { box-sizing: border-box; }
+html { --on: #111; --hov: rgba(255,255,255,.35); scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--frame); transition: background-color .45s; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: #111; font: 400 17px/1.5 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: -.006em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+.bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 4px; height: 72px; padding: 0 20px 0 clamp(18px, 4vw, 60px); background: var(--frame); color: var(--on); transition: background-color .45s, color .45s; }
+.bar .seek svg { height: 26px; width: auto; }
+.bar .seek { padding: 9px 0; }
+.bar .prod { margin-right: auto; padding: 8px 6px; font-size: 24px; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.bar nav { display: flex; }
+.bar nav a { display: flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 10px; }
+.bar nav a:hover { background: var(--hov); }
+.bar .btn { margin-left: 10px; min-height: 46px; }
+main { padding: 0 8px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pg { container-type: inline-size; position: relative; overflow: hidden; overflow: clip; border-radius: 12px; min-height: calc(100svh - 80px); display: grid; grid-template-columns: minmax(0, 1fr); }
+.pg.low { min-height: 0; }
+.in { padding: clamp(28px, 5cqw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4cqw, 56px); align-content: start; min-width: 0; }
+h1, h2 { font-weight: 600; letter-spacing: -.05em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(46px, min(9.4cqw, 17svh), 170px); }
+h2 { font-size: clamp(42px, 7.6cqw, 108px); }
+.say { font-size: clamp(18px, 1.5cqw, 23px); line-height: 1.42; letter-spacing: -.012em; max-width: 34em; text-wrap: pretty; }
+.small { font-size: 15px; line-height: 1.5; max-width: 60ch; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 22px; border-radius: 13px; background: #111; color: #fff; font-weight: 600; white-space: nowrap; }
+.btn:hover { background: #333; }
+.btn.soft { background: rgba(255,255,255,.6); color: #111; }
+.btn.soft:hover { background: #fff; }
+.list b { font-weight: 600; font-size: clamp(26px, 3.8cqw, 50px); letter-spacing: -.045em; line-height: 1.1; }
+.list > * { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; gap: 4px 40px; padding: 11px 0; }
+.list a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+#more-seek { background: #fff; color: #111; }
+#more-seek .list span { color: #5c5c61; }
+.foot { color: #5c5c61; font-size: 15px; display: grid; gap: 12px; }
+.foot p { max-width: 90ch; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+.foot nav a { padding: 10px 0; }
+@container (max-width: 700px) { .list > * { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1080px) { .bar nav { display: none; } .bar nav.keep { display: flex; } }
+@media (max-width: 760px) { .bar { height: 64px; padding: 0 12px 0 16px; } main { padding: 0 6px 6px; gap: 6px; } .pg { min-height: 0; } .bar .seek svg { height: 21px; } .bar .prod { font-size: 20px; padding: 8px 4px; } .bar .btn { padding: 0 14px; font-size: 15px; margin-left: 4px; } }
+@media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto; } }
+
+.bar .prod { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.03em; margin: 0; padding-left: 0; } .bar .prod img { width: 34px; height: 34px; border-radius: 9px; }
+.bar .seek { display: flex; align-items: center; gap: 7px; margin-right: auto; font-size: 15px; padding: 9px 6px; } .bar .seek svg, .bar .seek svg:only-child { height: 17px; }
+
+/* the top is a desktop: everything on it is WinDotra, and the switch takes it off */
+#desk { background: #dbe3fe url(img/scene-Hills.png) 50% 60% / cover no-repeat; color: #12182e; transition: background-color .5s, color .4s; }
+#desk::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#1c5fae, #2f86d3); opacity: 0; transition: opacity .5s; }
+#desk.off { color: #fff; } #desk.off::before { opacity: 1; }
+#desk .in { position: relative; padding-top: 74px; padding-bottom: 128px; align-content: center; justify-items: start; gap: clamp(20px, 2.4cqw, 34px); }
+#desk h1 { font-size: clamp(48px, min(8.8cqw, 17svh), 150px); max-width: 5.4em; } #desk .say { max-width: 29em; }
+#switch { min-height: 52px; padding: 0 18px; border-radius: 13px; font-weight: 600; box-shadow: inset 0 0 0 2px currentColor; } #switch:hover { background: rgba(255,255,255,.35); }
+.wd2 { transition: translate .5s cubic-bezier(.3,.7,.2,1), opacity .35s; }
+.menu { position: absolute; inset: 0 0 auto; height: 30px; background: #2a2a3a; overflow: hidden; } .menu img { position: absolute; top: 0; height: 30px; width: 1920px; max-width: none; } .menu span { position: absolute; top: 0; bottom: 0; overflow: hidden; } .menu span:first-child { left: 0; width: min(400px, calc(100% - 252px)); } .menu span:last-child { right: 0; width: 252px; } .menu span:last-child img { right: 0; }
+.isle { position: absolute; top: 30px; left: 50%; margin-left: -109px; width: 218px; height: auto; }
+.dock { position: absolute; left: 50%; bottom: 18px; margin-left: max(-300px, -46cqw); width: min(600px, 92cqw); height: auto; }
+.gadgets { position: absolute; right: clamp(20px, 4cqw, 60px); top: 84px; display: grid; grid-template-columns: 1fr 1fr; width: clamp(290px, 27cqw, 400px); } .gadgets img { width: 100%; height: auto; } .gadgets .w { grid-column: 1 / -1; }
+.off .menu, .off .isle { translate: 0 -90px; opacity: 0; } .off .dock { translate: 0 120px; opacity: 0; } .off .gadgets { translate: 60px 0; opacity: 0; }
+.plain { position: absolute; inset: auto 0 0; height: 48px; background: #e9eef6; display: flex; justify-content: center; align-items: center; gap: 12px; translate: 0 60px; transition: translate .45s; } .plain i { width: 24px; height: 24px; border-radius: 5px; background: #9db0c9; } .plain i:first-child { background: #1c5fae; } .off .plain { translate: 0; }
+@container (max-width: 899px) { .gadgets { position: static; width: 100%; max-width: 400px; margin: 4px -8px 0; } #desk .in { padding-top: 104px; } }
+
+/* what it does */
+#features { background: #fff; }
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin: 0 calc(-1 * clamp(20px, 5cqw, 56px)) calc(-1 * clamp(20px, 5cqw, 56px)); }
+.tile { grid-column: span 6; border-radius: 12px; padding: clamp(24px, 3cqw, 44px); display: grid; grid-template-rows: auto 1fr; gap: 28px; overflow: hidden; background: #f4c6d2; color: #35101c; }
+.tile h3 { font-weight: 600; font-size: clamp(30px, 3.7cqw, 54px); letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; } .tile p { max-width: 32em; } .tile img { max-width: 100%; height: auto; align-self: end; justify-self: center; border-radius: 14px; }
+.tile.cc { background: #cdbdf3; color: #1d1040; } .tile.dk { grid-column: 1 / -1; background: #12182e; color: #e6ebff; } .tile.dk img { width: min(100%, 980px); border-radius: 0; } .tile.wall { background: #a9c6fb; color: #0d1c40; } .tile.wall img, .tile.many img { margin-bottom: calc(-1 * clamp(24px, 3cqw, 44px)); border-radius: 12px 12px 0 0; width: 100%; } .tile.many { background: #dcebc9; color: #1c2a0c; } .tile.isl img, .tile.cc img { max-height: 520px; width: auto; }
+@container (max-width: 819px) { .tile { grid-column: 1 / -1; } }
+
+.bar .btn { background: var(--on); color: var(--frame); } .bar .btn:hover { opacity: .85; }
+@media (max-width: 370px) { .bar .prod { font-size: 17px; } .bar .prod img { width: 26px; height: 26px; } .bar .seek svg, .bar .seek svg:only-child { height: 13px; } .bar .btn { padding: 0 10px; font-size: 14px; } .bar { gap: 2px; } }
+/* the store */
+#store { background: #12182e; color: #eef1ff; } #store .say { color: #c5cdf0; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; } .tabs button { min-height: 46px; padding: 0 18px; border-radius: 11px; font-weight: 600; background: #252d4c; } .tabs button:hover { background: #323c63; } .tabs button.on { background: #fff; color: #12182e; }
+.store { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 14px; }
+.item { display: flex; flex-direction: column; gap: 4px; } .item .tag { font-size: 14px; color: #aab4dd; } .item h4 { margin: 0; font-weight: 600; font-size: 24px; letter-spacing: -.035em; line-height: 1.2; } .item p { color: #c5cdf0; flex: 1; font-size: 16px; } .item span a { display: inline-block; padding: 9px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .item > .tag:first-of-type { display: none; } .item .tag a { padding: 0; font-weight: 400; }
+.pv { color: #12182e; height: 210px; border-radius: 12px; margin-bottom: 10px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #cfdcfb; } .item:nth-child(3n+2) .pv { background: #f4c6d2; } .item:nth-child(3n) .pv { background: #cdbdf3; }
+.wd { border-radius: 22px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(10,15,40,.3); overflow: hidden; max-height: 170px; } .wd .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; } .wd .bar { position: static; display: block; min-width: 0; padding: 0; z-index: 0; height: 6px; border-radius: 3px; background: rgba(127,127,127,.3); margin: 5px 0; overflow: hidden; } .wd .bar i { display: block; height: 100%; } .pv img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.more { justify-self: start; } #store .more { background: #fff; color: #12182e; }
+.modal { position: fixed; inset: 0; background: rgba(12,16,34,.72); display: none; align-items: flex-start; justify-content: center; z-index: 20; overflow: auto; padding: 40px 16px; } .modal.on { display: flex; }
+.sheet { background: #fff; color: #12182e; border-radius: 14px; max-width: 980px; width: 100%; padding: clamp(22px, 4vw, 44px); position: relative; } .sheet h2 { font-size: clamp(34px, 5vw, 60px); padding-right: 50px; } .sheet .close { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 11px; background: #e8ecfb; font-size: 24px; } .sheet .btn.ghost { background: #f1f1ef; } .sheet p a:not(.btn) { text-decoration: underline; }
+.shots { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; } .shots > div { background: #cfdcfb; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: center; max-width: 100%; overflow: auto; } .shots img { max-width: 100%; height: auto; }
+
+/* make your own */
+#make { background: #cdbdf3; color: #1d1040; } .steps { display: grid; gap: 24px 64px; } .steps > div { display: grid; gap: 20px; align-content: start; min-width: 0; } .steps ol { list-style: decimal; padding-left: 1.3em; display: grid; gap: 8px; font-size: 18px; } .steps a { text-decoration: underline; text-underline-offset: 3px; } code { font: 500 .88em ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; }
+pre { background: #1d1040; color: #ece5ff; border-radius: 13px; padding: 22px; overflow-x: auto; font: 500 14px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: 0; }
+@container (min-width: 900px) { .steps { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); } }
 </style>
 </head>
 <body>
-<nav><div class="wrap"><img src="logo.png" alt=""><b>WinDotra</b><a class="hide" href="#features">Features</a><a href="#store">Store</a><a class="hide" href="#make">Make your own</a><a href="https://github.com/Realdoy/windotra">GitHub</a></div></nav>
+<header class="bar"><a class="prod" href="#desk"><img src="logo.png" alt="">WinDotra</a><a class="seek" href="https://seek.lu/">by <svg viewBox="-5 -5 338 90" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a>
+<nav><a href="#features">Features</a><a href="#store">Store</a><a href="#make">Make your own</a><a href="https://github.com/Realdoy/windotra">GitHub</a></nav>
+<a class="btn" href="https://github.com/Realdoy/windotra/releases/latest">Download</a></header>
+<main>
+<section class="pg" id="desk" data-frame="#b9c8f3"><div class="in">
+<h1>Make Windows yours.</h1>
+<p class="say">A Dynamic Island, a macOS-style menu bar and Dock, live wallpapers on every screen, widgets, and AI without API keys. Free and open source.</p>
+<p class="acts"><a class="btn" href="https://github.com/Realdoy/windotra/releases/latest">Download for Windows</a><button type="button" id="switch">Back to normal Windows</button></p>
+<div class="gadgets wd2"><img class="w" src="overlay-5.png" width="392" height="210" alt="A music widget"><img src="overlay-0.png" width="206" height="210" alt="A clock widget"><img src="overlay-3.png" width="206" height="210" alt="A focus timer widget"><img class="w" src="overlay-6.png" width="392" height="210" alt="A reminders widget"></div>
+</div>
+<div class="menu wd2" aria-hidden="true"><span><img src="img/menubar.png" alt=""></span><span><img src="img/menubar.png" alt=""></span></div>
+<img class="isle wd2" src="overlay-8.png" width="436" height="78" alt="WinDotra's Dynamic Island, playing music"><img class="dock wd2" src="img/dock.png" width="776" height="123" alt="WinDotra's Dock with app icons">
+<div class="plain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>
 
-<header class="hero"><div class="wrap">
- <img class="logo" src="logo.png" alt="WinDotra logo">
- <h1>Make Windows yours.</h1>
- <p class="lead">A Dynamic Island, a macOS-style menu bar and Dock, live wallpapers on every screen, widgets, and AI without API keys. Free and open source.</p>
- <div class="buttons"><a class="btn primary" href="https://github.com/Realdoy/windotra/releases/latest">Download for Windows</a><a class="btn ghost" href="#store">Browse the store</a></div>
- <img class="shot" src="img/page-styles.png" alt="The Styles gallery in WinDotra">
-</div></header>
-
-<section id="features"><div class="wrap">
- <h2>Everything a desktop can be.</h2>
- <p class="sub">Turn on only what you like. One click on “Back to normal Windows” (or Ctrl+Alt+Shift+W) puts everything back.</p>
- <div class="grid">
-  <div class="card"><img src="img/island-expanded.png" alt="The island, open"><h3>Dynamic Island</h3><p>Now playing with a live waveform, downloads, a focus timer, tasks, and Claude or ChatGPT right inside it.</p></div>
-  <div class="card"><img src="img/control-center.png" alt="Control Center"><h3>Menu bar & Control Center</h3><p>Real app menus, Wi-Fi, sound, brightness, dark mode, and now playing, the way a Mac does it.</p></div>
-  <div class="card"><img src="img/dock.png" alt="The Dock"><h3>Dock</h3><p>Your apps with running dots, magnification, auto-hide, and macOS-shaped icons. The taskbar steps aside.</p></div>
-  <div class="card"><img src="img/scene-Hills.png" alt="The Hills live wallpaper"><h3>Live wallpapers</h3><p>Animated scenes drawn on your graphics card, your photos, or your videos, with each screen getting its own.</p></div>
-  <div class="card"><img src="img/page-store.png" alt="The Store"><h3>Widgets you make</h3><p>Write a few lines with live values like {time}, {song}, or a countdown, and share them with everyone.</p></div>
-  <div class="card"><img src="img/page-live-wallpaper.png" alt="Live wallpaper settings"><h3>Built for many screens</h3><p>A map of your monitors: give each one its own picture, video, or scene, or span one across all of them.</p></div>
- </div>
+<section class="pg low" id="features" data-frame="#e4e4e1"><div class="in">
+<div class="top"><h2>Everything a desktop can be.</h2></div>
+<p class="say">Turn on only what you like. One click on “Back to normal Windows” (or Ctrl+Alt+Shift+W) puts everything back.</p>
+<div class="tiles">
+<div class="tile isl"><div><h3>Dynamic Island</h3><p>Now playing with a live waveform, downloads, a focus timer, tasks, and Claude or ChatGPT right inside it.</p></div><img src="img/island-expanded.png" width="436" height="616" alt="The island, open" loading="lazy"></div>
+<div class="tile cc"><div><h3>Menu bar and Control Center</h3><p>Real app menus, Wi-Fi, sound, brightness, dark mode, and now playing, the way a Mac does it.</p></div><img src="img/control-center.png" width="388" height="500" alt="Control Center" loading="lazy"></div>
+<div class="tile dk"><div><h3>Dock</h3><p>Your apps with running dots, magnification, auto-hide, and macOS-shaped icons. The taskbar steps aside.</p></div><img src="img/dock.png" width="776" height="123" alt="The Dock" loading="lazy"></div>
+<div class="tile wall"><div><h3>Live wallpapers</h3><p>Animated scenes drawn on your graphics card, your photos, or your videos, with each screen getting its own.</p></div><img src="img/scene-Hills.png" width="960" height="540" alt="The Hills live wallpaper" loading="lazy"></div>
+<div class="tile many"><div><h3>Built for many screens</h3><p>A map of your monitors: give each one its own picture, video, or scene, or span one across all of them.</p></div><img src="img/page-live-wallpaper.png" width="1180" height="820" alt="Live wallpaper settings" loading="lazy"></div>
+</div>
 </div></section>
 
-<section id="store"><div class="wrap">
- <h2>Store</h2>
- <p class="sub">Styles and widgets from the community. They're plain JSON, never programs, so they're safe to install. In WinDotra, open <b>Store</b> and click <b>Get</b>, or download a file here and use <b>Import</b>.</p>
- <div class="tabs"><button class="on" data-type="all">All</button><button data-type="widget">Widgets</button><button data-type="style">Styles</button></div>
- <div class="store" id="items"><p class="sub">Loading…</p></div>
- <button class="more" id="more" style="display:none" onclick="showAll=!showAll;show(current)">View more</button>
+<section class="pg" id="store" data-frame="#0c1022 #eef1ff"><div class="in">
+<h2>Widgets and styles, made by people.</h2>
+<p class="say">They're plain JSON, never programs, so they're safe to install. In WinDotra, open <b>Store</b> and click <b>Get</b>, or download a file here and use <b>Import</b>.</p>
+<div class="tabs"><button class="on" data-type="all">All</button><button data-type="widget">Widgets</button><button data-type="style">Styles</button></div>
+<div class="store" id="items"><p>Loading…</p></div>
+<button class="btn more" id="more" style="display:none" onclick="showAll=!showAll;show(current)">View more</button>
 </div></section>
 
-<section id="make"><div class="wrap">
- <h2>Make your own and share it.</h2>
- <p class="sub">Make a widget in WinDotra → Store → <b>Make a widget</b>, or a style in Styles → <b>Make your own</b>. Then export it and send a pull request:</p>
- <ol>
-  <li>Fork <a href="https://github.com/Realdoy/windotra">the repository</a>.</li>
-  <li>Put your file in <code>docs/store/widgets</code> or <code>docs/store/styles</code>.</li>
-  <li>Add a line for it to <code>docs/store/index.json</code> and open a pull request with a screenshot.</li>
- </ol>
- <p class="sub">A widget is just this:</p>
+<section class="pg" id="make" data-frame="#bcaae8"><div class="in">
+<h2>Make your own and share it.</h2>
+<div class="steps"><div>
+<p class="say">Make a widget in WinDotra → Store → <b>Make a widget</b>, or a style in Styles → <b>Make your own</b>. Write a few lines with live values like {time}, {song} or a countdown, then export it and send a pull request:</p>
+<ol>
+<li>Fork <a href="https://github.com/Realdoy/windotra">the repository</a>.</li>
+<li>Put your file in <code>docs/store/widgets</code> or <code>docs/store/styles</code>.</li>
+<li>Add a line for it to <code>docs/store/index.json</code> and open a pull request with a screenshot.</li>
+</ol></div>
+<div><p class="say">A widget is just this:</p>
 <pre>{
  "Format": "windotra-widget", "Version": 1,
  "Name": "Greeting", "Author": "you", "Description": "A friendly hello.",
@@ -115,11 +165,17 @@
   { "Text": "{time}", "Size": 40, "Weight": "Light", "Color": "", "Align": "Left" }
  ]
 }</pre>
- <p class="sub">Live values: {time} {time:h:mm tt} {date} {date:dddd} {day} {greeting} {cpu} {ram} {battery} {song} {artist} {days-until:2026-12-24} {countdown:2026-12-31 23:59}.</p>
+<p class="small">Live values: {time} {time:h:mm tt} {date} {date:dddd} {day} {greeting} {cpu} {ram} {battery} {song} {artist} {days-until:2026-12-24} {countdown:2026-12-31 23:59}.</p></div></div>
 </div></section>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeDetails()"><div class="sheet" id="sheet"></div></div>
-<footer><div class="wrap"><p style="margin:0 0 16px"><a class="btn ghost" href="https://discord.gg/Snkk3RZRbJ">Join our Discord</a> <a class="btn ghost" href="https://ko-fi.com/realdoy">☕ Buy us a coffee</a></p>WinDotra is free and open source (MIT). macOS cursors: apple_cursor by ful1e5 (GPL-3.0). Inter by Rasmus Andersson (SIL OFL). Not affiliated with Apple or Microsoft.</div></footer>
+<section class="pg low" id="more-seek" data-frame="#e4e4e1"><div class="in">
+<h2>More from Seek.</h2>
+<div class="list"><a href="https://seek.lu/seek/"><b>Seek Browser</b><span>A small, quiet browser</span></a><a href="https://seek.lu/seek-phone/"><b>Seek Phone</b><span>Real phone calls with Claude</span></a><a href="https://flimmer-app.duckdns.org/"><b>Flimmer</b><span>Your film and series watchlist</span></a><a href="https://seek.lu/one-dollar/"><b>One Dollar</b><span>Be a dot in the plane and keep the apps free</span></a></div>
+<footer class="foot"><p>WinDotra is free and open source (MIT). macOS cursors: apple_cursor by ful1e5 (GPL-3.0). Inter by Rasmus Andersson (SIL OFL). Not affiliated with Apple or Microsoft.</p>
+<nav><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://ko-fi.com/realdoy">Buy us a coffee</a><a href="https://github.com/Realdoy/windotra">GitHub</a></nav></footer>
+</div></section>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeDetails()"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script>
  const list=document.getElementById('items');let all=[];
@@ -144,7 +200,7 @@
   const shots=(i.Images||[]).map(p=>`<div><img src="store/${encodeURI(p)}" alt=""></div>`).join('');
   const drawn=i.Type==='widget'?`<div>${realWidget(d)}</div>`:`<div style="position:relative;width:640px;height:360px;max-width:100%;padding:0;overflow:hidden;border-radius:14px">${styleHtml(d)}</div>`;
   const author=/^https:\/\/github\.com\/[A-Za-z0-9-]+$/.test(i.AuthorUrl||'')?`<a href="${esc(i.AuthorUrl)}">${esc(i.Author)}</a>`:esc(i.Author||'someone');
-  document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeDetails()">×</button><span class="tag">${i.Type==='widget'?'Widget':'Style'}</span><h2 style="margin:6px 0 2px">${esc(i.Name)}</h2><p style="color:var(--soft);margin:0 0 6px">by ${author}</p><p style="max-width:640px">${esc(i.Description)}</p><div class="shots">${shots||drawn}</div>${shots?`<p class="sub" style="margin:0 0 8px">Drawn preview, real size:</p><div class="shots">${drawn}</div>`:''}<p><a class="btn primary" href="store/${encodeURI(i.File)}" download>Download</a> <a class="btn ghost" style="color:#ff6961" href="https://github.com/Realdoy/windotra/issues/new?labels=report&title=${encodeURIComponent('Report '+i.Type+': '+i.Name)}">Report</a></p><p class="sub" style="font-size:13px">In WinDotra: Store → Get. Or download the file and use Import.</p>`;
+  document.getElementById('sheet').innerHTML=`<button class="close" aria-label="Close" onclick="closeDetails()">×</button><span class="tag">${i.Type==='widget'?'Widget':'Style'}</span><h2 style="margin:6px 0 2px">${esc(i.Name)}</h2><p style="color:var(--soft);margin:0 0 6px">by ${author}</p><p style="max-width:640px">${esc(i.Description)}</p><div class="shots">${shots||drawn}</div>${shots?`<p class="sub" style="margin:0 0 8px">Drawn preview, real size:</p><div class="shots">${drawn}</div>`:''}<p><a class="btn primary" href="store/${encodeURI(i.File)}" download>Download</a> <a class="btn ghost" style="color:#a51d12" href="https://github.com/Realdoy/windotra/issues/new?labels=report&title=${encodeURIComponent('Report '+i.Type+': '+i.Name)}">Report</a></p><p class="sub" style="font-size:13px">In WinDotra: Store → Get. Or download the file and use Import.</p>`;
   document.getElementById('modal').classList.add('on');});}
  function closeDetails(){document.getElementById('modal').classList.remove('on');}
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetails();});
@@ -160,9 +216,23 @@
 
  function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
  let showAll=false,current='all';
- function show(type){current=type;const items=all.filter(i=>type==='all'||i.Type===type);list.innerHTML=items.slice(0,showAll?999:6).map(i=>`<div class="item"><div class="pv" data-type="${esc(i.Type)}" data-file="${esc(i.File)}" data-img="${esc((i.Images||[])[0]||'')}" onclick="details(${all.indexOf(i)})" style="cursor:pointer"></div><span class="tag">${i.Type==='widget'?'Widget':'Style'}</span><h4>${esc(i.Name)}</h4><p>${esc(i.Description)}</p><span class="tag" style="text-transform:none;letter-spacing:0">by ${/^https:\/\/github\.com\/[A-Za-z0-9-]+$/.test(i.AuthorUrl||'')?`<a href="${esc(i.AuthorUrl)}">${esc(i.Author)}</a>`:esc(i.Author||'someone')}</span><span><a href="#" onclick="details(${all.indexOf(i)});return false">Details</a> &nbsp;·&nbsp; <a href="store/${encodeURI(i.File)}" download>Download</a> &nbsp;·&nbsp; <a style="color:#ff6961;font-weight:500" href="https://github.com/Realdoy/windotra/issues/new?labels=report&title=${encodeURIComponent('Report '+i.Type+': '+i.Name)}&body=${encodeURIComponent('Item: '+i.Name+'\nFile: docs/store/'+i.File+'\n\nWhat is wrong with it?\n')}">Report</a></span></div>`).join('')||'<p class="sub">Nothing here yet.</p>';const more=document.getElementById('more');more.style.display=items.length>6?'block':'none';more.textContent=showAll?'Show fewer':'View more ('+items.length+')';previews();}
+ function show(type){current=type;const items=all.filter(i=>type==='all'||i.Type===type);list.innerHTML=items.slice(0,showAll?999:6).map(i=>`<div class="item"><div class="pv" data-type="${esc(i.Type)}" data-file="${esc(i.File)}" data-img="${esc((i.Images||[])[0]||'')}" onclick="details(${all.indexOf(i)})" style="cursor:pointer"></div><span class="tag">${i.Type==='widget'?'Widget':'Style'}</span><h4>${esc(i.Name)}</h4><p>${esc(i.Description)}</p><span class="tag" style="text-transform:none;letter-spacing:0">by ${/^https:\/\/github\.com\/[A-Za-z0-9-]+$/.test(i.AuthorUrl||'')?`<a href="${esc(i.AuthorUrl)}">${esc(i.Author)}</a>`:esc(i.Author||'someone')}</span><span><a href="#" onclick="details(${all.indexOf(i)});return false">Details</a> &nbsp;·&nbsp; <a href="store/${encodeURI(i.File)}" download>Download</a> &nbsp;·&nbsp; <a style="font-weight:400" href="https://github.com/Realdoy/windotra/issues/new?labels=report&title=${encodeURIComponent('Report '+i.Type+': '+i.Name)}&body=${encodeURIComponent('Item: '+i.Name+'\nFile: docs/store/'+i.File+'\n\nWhat is wrong with it?\n')}">Report</a></span></div>`).join('')||'<p class="sub">Nothing here yet.</p>';const more=document.getElementById('more');more.style.display=items.length>6?'inline-flex':'none';more.textContent=showAll?'Show fewer':'View more ('+items.length+')';previews();}
  fetch('store/index.json').then(r=>r.json()).then(d=>{all=d.Items||[];show('all');}).catch(()=>{list.innerHTML='<p class="sub">The store catalog could not be loaded.</p>';});
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.type);});
+ // The desktop at the top: one click takes WinDotra off, another puts it back
+ const desk=document.getElementById('desk'),sw=document.getElementById('switch');
+ sw.onclick=()=>{const off=desk.classList.toggle('off');sw.textContent=off?'Turn WinDotra on again':'Back to normal Windows';desk.dataset.frame=off?'#1f4f86 #ffffff':'#b9c8f3';const f=desk.dataset.frame.split(' '),s=document.documentElement.style;s.setProperty('--frame',f[0]);s.setProperty('--on',f[1]||'#111');};
+// The colour around the pages follows the page you are on
+{
+  const root = document.documentElement, meta = document.querySelector("meta[name=theme-color]");
+  const eye = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const [frame, on] = e.target.dataset.frame.split(" ");
+    root.style.setProperty("--frame", frame); root.style.setProperty("--on", on || "#111"); root.style.setProperty("--hov", on ? "rgba(255,255,255,.14)" : "");
+    if (meta) meta.content = frame;
+  }), { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll("[data-frame]").forEach(s => eye.observe(s));
+}
 </script>
 </body>
 </html>
